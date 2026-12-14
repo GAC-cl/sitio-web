@@ -1,6 +1,6 @@
 # Sitio web gac.cl
 
-Sitio estático (HTML) de GAC Gestión Ambiental Consultores, diseño "propuesta B" según la guía de marca (azul #0068B3, grises técnicos, verde solo como acento). No usa Gamma ni ningún servicio pagado.
+Sitio estático (HTML) de GAC Gestión Ambiental Consultores, diseño "propuesta G" (con movimiento) según la guía de marca (azul #0068B3, grises técnicos, verde solo como acento). No usa Gamma ni ningún servicio pagado.
 
 ## Estructura
 
@@ -9,7 +9,7 @@ Sitio estático (HTML) de GAC Gestión Ambiental Consultores, diseño "propuesta
 | `index.html` | Toda la página: textos, estilos y menú |
 | `img/logo-blanco.png`, `img/logo-azul.png`, `img/favicon.png` | Logos e ícono de la pestaña |
 | `img/hero.gif`, `img/hero.jpg` | Fondo de la portada (animado y foto de respaldo) |
-| `img/nosotros.jpg` | Foto de la sección "Más de 30 años" |
+| `img/propuestas/` | Fotos de la portada, cifras y servicios. Son fotos de referencia de Wikimedia Commons con licencia libre; sus créditos están en `creditos.json` y en el pie del sitio. Reemplazar por fotos propias manteniendo los nombres |
 | `img/equipo/` | Fotos del equipo ejecutivo (una por persona) |
 | `img/servicios/` | Imágenes de las 4 etapas de servicio |
 | `img/oficinas/` | Fotos de las oficinas |
@@ -24,3 +24,7 @@ Sitio estático (HTML) de GAC Gestión Ambiental Consultores, diseño "propuesta
 - **Cambiar la política de calidad:** reemplazar el PDF en `docs/` con el mismo nombre.
 
 Después de cualquier cambio hay que volver a subir los archivos al hosting.
+
+## Fotos de la portada
+
+La portada alterna las imágenes listadas al inicio de `index.html` (bloques `<div class="sl" ...>`). Cada una tiene un `data-cap` con el texto que aparece abajo a la derecha. Para cambiar una foto, reemplazar el archivo en `img/propuestas/` con el mismo nombre y actualizar su `data-cap` y el crédito del pie si ya no es de Wikimedia.

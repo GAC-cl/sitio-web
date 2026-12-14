@@ -11,261 +11,300 @@
 <link rel="canonical" href="https://gac.cl/">
 <link rel="icon" href="img/favicon.png">
 <style>
-:root{--blue:#0068b3;--blue-d:#123a57;--blue-l:#eaf4fb;--g900:#111827;--g800:#1f2937;--g700:#344054;--g500:#667085;--g300:#d0d5dd;--g100:#eaecf0;--g50:#f5f7fa;--green:#4f6f52;--green-l:#eaf4ec;--r:12px}
+:root{--blue:#0068b3;--blue-d:#123a57;--blue-x:#0b2438;--blue-l:#eaf4fb;--g900:#111827;--g800:#1f2937;--g700:#344054;--g500:#667085;--g300:#d0d5dd;--g100:#eaecf0;--g50:#f5f7fa;--green:#4f6f52;--green-l:#eaf4ec;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:#fff;color:var(--g800);font:17px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
-.w{max-width:1200px;margin:0 auto;padding:0 24px}
-section{padding:96px 0}
-h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
-h2{font-size:clamp(28px,3.4vw,38px);color:var(--blue-d);margin-bottom:14px}
-h3{font-size:19px;color:var(--g800);margin-bottom:6px}
-.sub{font-size:19px;color:var(--g500);max-width:700px;margin:0}
-.bdg{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green);background:var(--green-l);padding:5px 11px;border-radius:999px;margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;padding:14px 22px;border-radius:var(--r);text-decoration:none;border:1.5px solid var(--blue);min-height:48px}
+.w{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.2vw,52px);color:var(--blue-d)}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 0 16px}
+.k::before{content:"";width:22px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;padding:15px 24px;border-radius:999px;text-decoration:none;min-height:48px;transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn span{transition:transform .3s var(--ease)}.btn:hover span{transform:translateX(4px)}
 .btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:#00579a}
-.btn.s{background:#fff;color:var(--blue)}.btn.s:hover{background:var(--blue-l)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #7ab8e6;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.l{background:#fff;color:var(--blue)}.btn.l:hover{background:var(--blue-l)}
+.btn.o{border:1.5px solid rgba(255,255,255,.6);color:#fff}.btn.o:hover{background:rgba(255,255,255,.12)}
+a:focus-visible,button:focus-visible{outline:3px solid #7ab8e6;outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--g100)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.nav img{height:30px;width:auto}
-.nav ul{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
-.nav ul a{color:var(--g700);text-decoration:none;font-size:15px;font-weight:700}
-.nav ul a:hover{color:var(--blue)}
-.nav .btn{padding:10px 16px;min-height:42px;font-size:14.5px}
-.mb{display:none;background:none;border:1px solid var(--g300);border-radius:10px;width:44px;height:44px;font-size:22px;color:var(--g800);cursor:pointer}
-@media(max-width:900px){.mb{display:block}.nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--g100);padding:8px 24px 20px}.nav ul.open{display:flex}.nav ul a{display:block;padding:12px 0}.nav .btn{justify-content:center;margin-top:8px}}
-.hero{padding:72px 0 96px;background:linear-gradient(180deg,var(--blue-l),#fff 85%)}
-.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(38px,5vw,56px);color:var(--blue);letter-spacing:-.01em}
-.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--g700);margin:22px 0 32px;max-width:560px}
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--g100)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{position:relative;height:30px;width:120px}
+.logo img{position:absolute;inset:0;height:30px;width:auto;transition:opacity .4s}
+.logo .b{opacity:0}header.solid .logo .b{opacity:1}header.solid .logo .wh{opacity:0}
+.nav ul{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#fff;text-decoration:none;font-size:15px;font-weight:700;position:relative;transition:color .4s}
+.nav ul a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:not(.btn):hover::after{transform:scaleX(1)}
+header.solid .nav ul a:not(.btn){color:var(--g800)}
+.nav .btn{padding:10px 18px;min-height:42px;font-size:14.5px;border:1.5px solid rgba(255,255,255,.65);color:#fff}
+header.solid .nav .btn{border-color:var(--blue);color:var(--blue)}
+.mb{display:none;background:none;border:0;width:44px;height:44px;font-size:24px;color:#fff;cursor:pointer}
+header.solid .mb{color:var(--g800)}
+@media(max-width:920px){.mb{display:block}.nav ul{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 20px;box-shadow:0 12px 24px -12px rgba(0,0,0,.2)}.nav ul.open{display:flex}.nav ul a:not(.btn){color:var(--g800);display:block;padding:12px 0}.nav .btn{color:var(--blue);border-color:var(--blue);justify-content:center;margin-top:8px}}
+
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--blue-x)}
+.sl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
+.sl.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,56,.55) 0%,rgba(11,36,56,.15) 35%,rgba(11,36,56,.82) 100%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.hero h1{font-size:clamp(46px,8vw,112px);max-width:1000px}
+.rot{display:inline-block;position:relative;color:#9fd0f5;min-width:4ch}
+.rot i{font-style:normal;position:absolute;left:0;top:0;opacity:0;transform:translateY(40%);transition:opacity .6s var(--ease),transform .6s var(--ease);white-space:nowrap}
+.rot i.on{position:relative;opacity:1;transform:none}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:600px;margin:26px 0 34px;color:#e4eef7}
 .hb{display:flex;gap:12px;flex-wrap:wrap}
-.hv{position:relative}
-.hv .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/3.3;background:var(--blue-d) url("img/hero.gif") center/cover no-repeat;box-shadow:0 30px 60px -30px rgba(18,58,87,.45)}
-.fc{position:absolute;background:#fff;border:1px solid var(--g100);border-radius:14px;padding:16px 18px;box-shadow:0 14px 34px -14px rgba(17,24,39,.25)}
-.fc b{display:block;font-size:30px;color:var(--blue);line-height:1}
-.fc span{font-size:13.5px;color:var(--g500)}
-.fc.a{left:-28px;bottom:34px}.fc.b{right:-18px;top:28px}
-.fc.b b{color:var(--green)}
-@media(max-width:900px){.hg{grid-template-columns:1fr;gap:40px}.fc.a{left:12px}.fc.b{right:12px}}
+.hc{position:absolute;right:28px;bottom:32px;z-index:2;display:flex;align-items:center;gap:16px;font-size:13px;color:#d6e6f4}
+.dots{display:flex;gap:6px}
+.dots button{width:28px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.35);padding:0;cursor:pointer;position:relative;overflow:hidden}
+.dots button.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill 6s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:700px){.hc{left:28px;right:auto;bottom:20px}.hero .w{padding-bottom:16vh}}
 </style>
-<header><div class="w nav">
-  <a href="#" aria-label="GAC, inicio"><img src="img/logo-azul.png" alt="GAC"></a>
+<header id="top"><div class="w nav">
+  <a class="logo" href="#" aria-label="GAC, inicio"><img class="wh" src="img/logo-blanco.png" alt="GAC"><img class="b" src="img/logo-azul.png" alt=""></a>
   <button class="mb" aria-label="Menú" aria-expanded="false">&#9776;</button>
   <ul>
     <li><a href="#nosotros">Sobre nosotros</a></li>
-    <li><a href="#equipo">Quiénes somos</a></li>
     <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Quiénes somos</a></li>
     <li><a href="#contacto">Contacto</a></li>
-    <li><a class="btn s" href="https://gac.buk.cl/" target="_blank" rel="noopener">Intranet / BUK</a></li>
+    <li><a class="btn" href="https://gac.buk.cl/" target="_blank" rel="noopener">Intranet / BUK</a></li>
   </ul>
 </div></header>
 
 <main>
-<section class="hero"><div class="w hg">
-  <div>
-    <span class="bdg">Consultoría ambiental desde 1991</span>
-    <h1>Gestión Ambiental Consultores</h1>
-    <p>Líderes en consultoría ambiental y social en Chile, con soluciones estratégicas e integrales para los proyectos industriales más emblemáticos del país.</p>
-    <div class="hb"><a class="btn p" href="#contacto">Solicitar asesoría</a><a class="btn s" href="#servicios">Ver servicios</a></div>
+<section class="hero" aria-label="Portada">
+  <div class="sl" style="background-image:url('img/propuestas/energia-solar.jpg')" data-cap="Planta termosolar Cerro Dominador, Antofagasta"></div>
+  <div class="sl" style="background-image:url('img/propuestas/paisaje-atacama.jpg')" data-cap="Valle de la Luna, San Pedro de Atacama"></div>
+  <div class="sl" style="background-image:url('img/propuestas/energia-eolica.jpg')" data-cap="Parque eólico"></div>
+  <div class="sl" style="background-image:url('img/propuestas/mineria.jpg')" data-cap="Mina Chuquicamata, Calama"></div>
+  <div class="sl" style="background-image:url('img/propuestas/carancho-vuelo.jpg')" data-cap="Carancho en vuelo, Patagonia"></div>
+  <div class="w">
+    <h1>Desarrollo <span class="rot"><i class="on">sostenible</i><i>informado</i><i>responsable</i></span><br>para Chile</h1>
+    <p>Desde 1991 acompañamos los proyectos de inversión más relevantes del país, con soluciones ambientales y sociales integrales.</p>
+    <div class="hb"><a class="btn l" href="#contacto">Solicitar asesoría <span>→</span></a><a class="btn o" href="#servicios">Ver servicios</a></div>
   </div>
-  <div class="hv">
-    <div class="ph" role="img" aria-label="Aerogenerador"></div>
-    <div class="fc a"><b>50B+ USD</b><span>de inversión tramitada</span></div>
-    <div class="fc b"><b>42%+</b><span>de la inversión en el SEIA, 2024</span></div>
-  </div>
-</div></section>
+  <div class="hc"><span id="cap">Planta termosolar Cerro Dominador, Antofagasta</span><div class="dots" role="tablist" aria-label="Imágenes de portada"></div></div>
+</section>
 
 <style>
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.pl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.pl div{border:1px solid var(--g300);border-radius:var(--r);padding:24px;background:#fff}
-.pl svg{width:34px;height:34px;color:var(--blue);margin-bottom:14px}
-.pl p{margin:0;color:var(--g700);font-size:15.5px}
-@media(max-width:900px){.ab{grid-template-columns:1fr;gap:36px}}
-@media(max-width:520px){.pl{grid-template-columns:1fr}}
+.stmt{padding:140px 0 120px}
+#say{font-size:clamp(30px,4.4vw,60px);font-weight:700;line-height:1.12;letter-spacing:-.02em;color:var(--blue-d);max-width:1100px;margin:0}
+#say span{opacity:.14;transition:opacity .3s}
+#say span.on{opacity:1}
+.stmt .sub{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px;align-items:start}
+.stmt .sub p.t{font-size:19px;font-weight:400;color:var(--g700);letter-spacing:0;line-height:1.6}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pl div{border-top:2px solid var(--blue);padding:16px 0 0}
+.pl b{display:block;color:var(--blue-d);font-size:17px;margin-bottom:4px}
+.pl span{font-size:15px;color:var(--g500)}
+@media(max-width:860px){.stmt{padding:96px 0 80px}.stmt .sub{grid-template-columns:1fr;gap:32px}}
+@media(max-width:480px){.pl{grid-template-columns:1fr}}
 </style>
-<section id="nosotros"><div class="w ab">
-  <div>
-    <span class="bdg">Más de 30 años</span>
-    <h2>Construyendo puentes entre el desarrollo y los desafíos socioambientales</h2>
-    <p class="sub">Nuestro compromiso con la excelencia y la sostenibilidad nos ha posicionado como referentes en la gestión de permisos ambientales y asesoría especializada para el desarrollo sostenible.</p>
-  </div>
-  <div class="pl">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg><h3>Experiencia comprobada</h3><p>Más de tres décadas de consultoría ambiental especializada.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 9l7-6 7 6M4 21h16"/><path d="M8 14h8"/></svg><h3>Soluciones sustentables</h3><p>Equilibrio entre desarrollo y protección ambiental.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><h3>Proyectos emblemáticos</h3><p>Participación en las iniciativas más importantes de Chile.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M15.5 14.6c2.6-.3 4.9 1.3 5.8 4.4"/></svg><h3>Equipo multidisciplinario</h3><p>Profesionales especializados en diversas áreas técnicas.</p></div>
-  </div>
-</div></section>
-
-<style>
-.trust{background:var(--blue-d);color:#fff}
-.trust h2{color:#fff}
-.trust .sub{color:#b9cde0}
-.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:16px;overflow:hidden;margin-top:44px}
-.sg div{background:var(--blue-d);padding:28px 22px}
-.sg b{display:block;font-size:clamp(34px,3.6vw,46px);line-height:1;color:#fff}
-.sg span{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
-.sg small{color:#b9cde0;font-size:13.5px;line-height:1.4;display:block}
-@media(max-width:1000px){.sg{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.sg{grid-template-columns:1fr 1fr}}
-</style>
-<section class="trust" id="cifras"><div class="w">
-  <h2>Trayectoria que se mide</h2>
-  <p class="sub">Cifras que respaldan más de tres décadas acompañando la inversión en Chile.</p>
-  <div class="sg">
-    <div><b>30+</b><span>Años</span><small>Trayectoria ininterrumpida en el mercado chileno</small></div>
-    <div><b>500+</b><span>Proyectos</span><small>Muchos de los más relevantes del país</small></div>
-    <div><b>190+</b><span>Profesionales</span><small>Equipo multidisciplinario de expertos</small></div>
-    <div><b>50B+</b><span>USD</span><small>De inversión tramitada exitosamente</small></div>
-    <div><b>42%+</b><span>SEIA 2024</span><small>De la inversión ingresada a trámite</small></div>
-    <div><b>12%+</b><span>Inversión con RCA</span><small>Del total en Chile</small></div>
-  </div>
-</div></section>
-
-<style>
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
-.sc{border:1px solid var(--g300);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.sc:hover{box-shadow:0 18px 40px -22px rgba(18,58,87,.4);transform:translateY(-3px)}
-.sc .im{aspect-ratio:16/9;background:center/cover no-repeat var(--g100)}
-.sc .bd{padding:22px}
-.sc .n{font-size:12.5px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
-.sc h3{color:var(--blue-d);font-size:21px;margin:6px 0 8px}
-.sc p{color:var(--g500);font-size:15px;margin:0 0 14px}
-.sc ul{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--g700)}
-.sc li{padding:8px 0 8px 22px;border-top:1px solid var(--g100);position:relative}
-.sc li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--green)}
-@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.svc{grid-template-columns:1fr}}
-</style>
-<section id="servicios" style="background:var(--g50)"><div class="w">
-  <span class="bdg">Nuestros servicios</span>
-  <h2>Servicios ambientales con respaldo técnico</h2>
-  <p class="sub">Acompañamos todo el ciclo de vida del proyecto, desde la primera evaluación hasta el cierre.</p>
-  <div class="svc">
-    <article class="sc"><div class="im" style="background-image:url('img/servicios/preinversion.jpg')"></div><div class="bd"><span class="n">Etapa 1</span><h3>Pre inversión</h3><p>Evaluación temprana, prefactibilidad ambiental y estratégica para decidir con información desde el inicio.</p><ul><li>Prefactibilidad de sustentabilidad con foco en cambio climático</li><li>Diagnóstico socioambiental de riesgos y oportunidades</li><li>Due diligence ambiental en procesos de inversión</li><li>Análisis territoriales y geomáticos</li></ul></div></article>
-    <article class="sc"><div class="im" style="background-image:url('img/servicios/permisos.jpg')"></div><div class="bd"><span class="n">Etapa 2</span><h3>Permisos</h3><p>Tramitación ambiental y sectorial conforme al SEIA y marcos regulatorios específicos.</p><ul><li>Estudios de Impacto Ambiental (EIA / DIA)</li><li>Permisos Ambientales Sectoriales (PAS)</li><li>Estudios SEIA específicos y modelaciones</li><li>Asesorías normativas y defensa ambiental</li></ul></div></article>
-    <article class="sc"><div class="im" style="background-image:url('img/servicios/operacion.jpg')"></div><div class="bd"><span class="n">Etapa 3</span><h3>Operación</h3><p>Monitoreo, seguimiento y cumplimiento de compromisos ambientales.</p><ul><li>Seguimiento RCA y matriz de compromisos</li><li>Evaluación de sitios contaminados</li><li>Auditorías y reportes de cumplimiento</li><li>Monitoreos ambientales y sociales</li><li>Medidas compensatorias</li></ul></div></article>
-    <article class="sc"><div class="im" style="background-image:url('img/servicios/cierre.jpg')"></div><div class="bd"><span class="n">Etapa 4</span><h3>Cierre</h3><p>Consolidación de resultados y entrega de información ambiental final.</p><ul><li>Informe final de cumplimiento ambiental</li><li>Monitoreos finales de conservación y biodiversidad</li><li>Liberación de áreas y recepciones</li><li>Entrega a autoridad o cliente</li></ul></div></article>
-  </div>
-</div></section>
-
-<style>
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;counter-reset:t}
-.tl div{border-top:3px solid var(--blue);padding-top:20px}
-.tl div::before{counter-increment:t;content:"0" counter(t);display:block;font-weight:700;color:var(--blue);font-size:14px;margin-bottom:8px}
-.tl p{margin:0;color:var(--g700);font-size:15.5px}
-@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.tl{grid-template-columns:1fr}}
-</style>
-<section id="historia"><div class="w">
-  <span class="bdg">Liderazgo ambiental</span>
-  <h2>Nuestra historia</h2>
-  <div class="tl">
-    <div><h3>Fundación</h3><p>Establecida en 1991, GAC nació para entregar consultoría ambiental estratégica a los sectores industriales en crecimiento de Chile.</p></div>
-    <div><h3>Expansión de mercado</h3><p>Socio estratégico en proyectos de alto impacto en todo Chile y la consultora con mayor inversión aprobada en el SEIA.</p></div>
-    <div><h3>Servicios integrales</h3><p>Soluciones ambientales y sociales completas para proyectos complejos en todas las industrias principales del país.</p></div>
-    <div><h3>Reconocimiento</h3><p>Una de las consultoras ambientales más respetadas de Chile, presente en proyectos emblemáticos para el desarrollo nacional.</p></div>
-  </div>
-</div></section>
-
-<style>
-.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;margin-top:44px}
-.pc{background:#fff;border:1px solid var(--g300);border-radius:16px;padding:22px 18px;text-align:center}
-.pc .av{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:var(--blue-l);display:grid;place-items:center;font-weight:700;font-size:30px;color:var(--blue);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--g300)}
-.pc img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.pc strong{display:block;color:var(--g900);font-size:16px}
-.pc small{display:block;color:var(--g500);font-size:13.5px;line-height:1.4;margin-top:3px}
-.org{display:flex;flex-direction:column;align-items:center;margin-top:40px}
-.org .n{background:#fff;border:1px solid var(--g300);border-radius:var(--r);padding:14px 22px;text-align:center;width:min(400px,100%)}
-.org .n strong{display:block;color:var(--blue-d)}
-.org .n small{color:var(--g500);font-size:14px}
-.org .top{background:var(--blue);border-color:var(--blue)}.org .top strong,.org .top small{color:#fff}
-.org .ln{width:2px;height:24px;background:var(--g300)}
-.org .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:880px;padding-top:24px;position:relative}
-.org .row::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:2px;background:var(--g300)}
-.org .row .n{width:100%;position:relative}
-.org .row .n::before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:24px;background:var(--g300)}
-@media(max-width:700px){.org .row{grid-template-columns:1fr;padding-top:0}.org .row::before,.org .row .n::before{display:none}.org .row .n{margin-top:12px}}
-@media(max-width:440px){.tm{grid-template-columns:1fr 1fr}}
-</style>
-<section id="equipo" style="background:var(--g50)"><div class="w">
-  <span class="bdg">Quiénes somos</span>
-  <h2>Equipo ejecutivo</h2>
-  <div class="tm" id="tm"></div>
-  <h2 style="margin-top:88px">Organigrama</h2>
-  <div class="org">
-    <div class="n top"><strong>Directorio</strong><small>Supervisión estratégica y visión de la empresa</small></div>
-    <div class="ln"></div>
-    <div class="n"><strong>Equipo Ejecutivo</strong><small>Liderazgo operativo e implementación</small></div>
-    <div class="ln"></div>
-    <div class="row">
-      <div class="n"><strong>Gestión de Proyectos</strong><small>Entrega de soluciones a clientes</small></div>
-      <div class="n"><strong>Especialistas Técnicos</strong><small>Experiencia en los distintos componentes ambientales</small></div>
-      <div class="n"><strong>Servicios de Apoyo</strong><small>Funciones administrativas y empresariales</small></div>
+<section class="stmt" id="nosotros"><div class="w">
+  <p class="k">Sobre nosotros</p>
+  <p id="say">Más de 30 años construyendo puentes entre el desarrollo y los desafíos socioambientales de Chile.</p>
+  <div class="sub">
+    <p class="t rv">Nuestro compromiso con la excelencia y la sostenibilidad nos ha posicionado como referentes en la gestión de permisos ambientales y en la asesoría especializada para el desarrollo sostenible.</p>
+    <div class="pl rv">
+      <div><b>Experiencia comprobada</b><span>Más de tres décadas de consultoría ambiental especializada.</span></div>
+      <div><b>Soluciones sustentables</b><span>Equilibrio entre desarrollo y protección ambiental.</span></div>
+      <div><b>Proyectos emblemáticos</b><span>Participación en las iniciativas más importantes de Chile.</span></div>
+      <div><b>Equipo multidisciplinario</b><span>Profesionales especializados en diversas áreas técnicas.</span></div>
     </div>
   </div>
 </div></section>
 
 <style>
-.of{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:230px 230px;gap:14px;margin-top:40px}
-.of div{border-radius:16px;background:center/cover no-repeat var(--g100)}
-.of div:first-child{grid-row:span 2}
-.cr{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
-.cr div{border:1px solid var(--g300);border-radius:var(--r);padding:22px;background:#fff}
-.cr b{display:block;color:var(--blue);font-size:20px;margin-bottom:8px}
-.cr p{margin:0;font-size:14.5px;color:var(--g700)}
-.pol{display:inline-block;margin-top:26px}
-@media(max-width:1000px){.cr{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.of{grid-template-columns:1fr;grid-template-rows:none}.of div{height:210px}.of div:first-child{grid-row:auto}.cr{grid-template-columns:1fr}}
+.svc{background:var(--blue-x);color:#fff;padding:110px 0}
+.svc h2{color:#fff;max-width:760px}
+.svc .k{color:#a7b99e}
+.acc{display:flex;gap:12px;height:540px;margin-top:48px}
+.it{position:relative;flex:1;border-radius:22px;overflow:hidden;background:var(--blue-d) center/cover no-repeat;transition:flex 0.7s var(--ease);cursor:pointer;outline:none}
+.it::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,56,.25),rgba(11,36,56,.92) 75%);transition:background .5s}
+.it.on{flex:3.2}
+.it .in{position:absolute;inset:auto 0 0 0;padding:26px}
+.it .n{font-size:13px;font-weight:700;color:#9fd0f5;letter-spacing:.06em}
+.it h3{font-size:26px;margin:6px 0 0;color:#fff}
+.it .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s .15s}
+.it.on .more{max-height:320px;opacity:1}
+.it p{color:#d6e6f4;margin:10px 0 12px;font-size:16px;max-width:520px}
+.it ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.it li{font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px}
+.it:focus-visible{box-shadow:0 0 0 3px #7ab8e6}
+@media(max-width:860px){.acc{flex-direction:column;height:auto}.it{min-height:110px}.it.on{min-height:420px}}
+.mq{overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-top:72px;padding:22px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(20px,2.4vw,30px);font-weight:700;color:rgba(255,255,255,.85)}
+.mq span::after{content:"•";margin-left:48px;color:#a7b99e}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<section id="oficinas"><div class="w">
-  <span class="bdg">Dónde estamos</span>
-  <h2>Nuestras oficinas en Santiago</h2>
-  <div class="of"><div style="background-image:url('img/oficinas/oficina-1.jpg')"></div><div style="background-image:url('img/oficinas/oficina-2.jpg')"></div><div style="background-image:url('img/oficinas/oficina-3.jpg')"></div></div>
-  <h2 style="margin-top:88px">Acreditaciones y afiliaciones</h2>
-  <div class="cr">
-    <div><b>ISO 9001:2015</b><p>Sistema de Gestión de Calidad que garantiza servicios consistentes con los requisitos del cliente y regulatorios.</p></div>
-    <div><b>ISO 14001:2015</b><p>Sistema de Gestión Ambiental para minimizar el impacto ambiental de nuestras operaciones.</p></div>
-    <div><b>ISO 45001:2018</b><p>Sistema de Gestión de Seguridad y Salud Ocupacional para lugares de trabajo seguros y saludables.</p></div>
-    <div><b>AIC</b><p>Participación activa en la Asociación de Empresas Consultoras de Ingeniería de Chile A.G.</p></div>
-    <div><b>MOP</b><p>Categoría 9.1 Primera Superior del Ministerio de Obras Públicas de Chile.</p></div>
+<section class="svc" id="servicios"><div class="w">
+  <p class="k">Nuestros servicios</p>
+  <h2 class="rv">Acompañamos todo el ciclo de vida de su proyecto</h2>
+  <div class="acc" id="acc">
+    <article class="it on" tabindex="0" style="background-image:url('img/servicios/preinversion.jpg')"><div class="in"><span class="n">01</span><h3>Pre inversión</h3><div class="more"><p>Evaluación temprana, prefactibilidad ambiental y estratégica para tomar decisiones informadas desde el inicio.</p><ul><li>Prefactibilidad con foco en cambio climático</li><li>Diagnóstico socioambiental</li><li>Due diligence ambiental</li><li>Análisis territoriales y geomáticos</li></ul></div></div></article>
+    <article class="it" tabindex="0" style="background-image:url('img/servicios/permisos.jpg')"><div class="in"><span class="n">02</span><h3>Permisos</h3><div class="more"><p>Tramitación ambiental y sectorial conforme al SEIA y marcos regulatorios específicos.</p><ul><li>EIA / DIA</li><li>Permisos Ambientales Sectoriales</li><li>Estudios SEIA y modelaciones</li><li>Asesoría normativa y defensa ambiental</li></ul></div></div></article>
+    <article class="it" tabindex="0" style="background-image:url('img/servicios/operacion.jpg')"><div class="in"><span class="n">03</span><h3>Operación</h3><div class="more"><p>Monitoreo, seguimiento y cumplimiento de compromisos ambientales.</p><ul><li>Seguimiento RCA</li><li>Sitios contaminados</li><li>Auditorías y reportes</li><li>Monitoreos ambientales y sociales</li><li>Medidas compensatorias</li></ul></div></div></article>
+    <article class="it" tabindex="0" style="background-image:url('img/servicios/cierre.jpg')"><div class="in"><span class="n">04</span><h3>Cierre</h3><div class="more"><p>Consolidación de resultados y entrega de información ambiental final.</p><ul><li>Informe final de cumplimiento</li><li>Monitoreos de biodiversidad</li><li>Liberación de áreas</li><li>Entrega a autoridad o cliente</li></ul></div></div></article>
   </div>
-  <a class="btn s pol" href="docs/politica-gestion-integrada-gac.pdf" target="_blank" rel="noopener">Política de Gestión de Calidad (PDF)</a>
+</div>
+<div class="mq" aria-hidden="true"><div><span>Estudios de Impacto Ambiental</span><span>Permisos Ambientales Sectoriales</span><span>Due diligence</span><span>Seguimiento RCA</span><span>Monitoreos ambientales y sociales</span><span>Sitios contaminados</span><span>Análisis geomáticos</span><span>Estudios de Impacto Ambiental</span><span>Permisos Ambientales Sectoriales</span><span>Due diligence</span><span>Seguimiento RCA</span><span>Monitoreos ambientales y sociales</span><span>Sitios contaminados</span><span>Análisis geomáticos</span></div></div>
+</section>
+
+<style>
+.cf{position:relative;padding:120px 0;color:#fff;overflow:hidden;background:var(--blue-d)}
+.cf .bgp{position:absolute;inset:-20% 0;background:url('img/propuestas/paisaje-conguillio.jpg') center/cover no-repeat;opacity:.28;will-change:transform}
+.cf .w{position:relative}
+.cf h2{color:#fff}
+.cf .k{color:#a7b99e}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,.2)}
+.cg div{padding:30px 24px 30px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.cg b{display:block;font-size:clamp(48px,6vw,80px);line-height:1;letter-spacing:-.03em}
+.cg span{display:block;font-weight:700;margin-top:12px}
+.cg small{color:#c6d8e8;font-size:14.5px}
+@media(max-width:760px){.cg{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.cg{grid-template-columns:1fr}}
+</style>
+<section class="cf" id="cifras"><div class="bgp" aria-hidden="true"></div><div class="w">
+  <p class="k">Nuestras cifras</p>
+  <h2 class="rv">Trayectoria que se mide</h2>
+  <div class="cg">
+    <div class="rv"><b data-n="30" data-s="+">0</b><span>Años de experiencia</span><small>Trayectoria ininterrumpida en el mercado chileno</small></div>
+    <div class="rv"><b data-n="500" data-s="+">0</b><span>Proyectos completados</span><small>Muchos de los más relevantes del país</small></div>
+    <div class="rv"><b data-n="190" data-s="+">0</b><span>Profesionales</span><small>Equipo multidisciplinario de expertos</small></div>
+    <div class="rv"><b data-n="50" data-s="B+">0</b><span>USD de inversión</span><small>Tramitados exitosamente</small></div>
+    <div class="rv"><b data-n="42" data-s="%+">0</b><span>De la inversión en el SEIA</span><small>Ingresada a trámite durante 2024</small></div>
+    <div class="rv"><b data-n="12" data-s="%+">0</b><span>De la inversión con RCA</span><small>En Chile</small></div>
+  </div>
 </div></section>
 
 <style>
-.ct{background:var(--blue);color:#fff}
-.ct h2{color:#fff;font-size:clamp(30px,4vw,44px)}
-.ct .sub{color:#d6e8f6}
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.cg div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:22px}
-.cg h3{color:#d6e8f6;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.cg p{margin:0;font-size:16.5px}
-.cg a{color:#fff}
+.hs{padding:120px 0 100px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;padding-top:40px}
+.tl::before,.tl .bar{content:"";position:absolute;top:8px;left:0;height:3px;border-radius:2px}
+.tl::before{right:0;background:var(--g100)}
+.tl .bar{width:0;background:var(--blue);transition:width 1.6s var(--ease)}
+.tl.in .bar{width:100%}
+.tl div.s{position:relative}
+.tl div.s::before{content:"";position:absolute;top:-39px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl em{font-style:normal;font-weight:700;color:var(--blue);font-size:14px}
+.tl h3{font-size:21px;color:var(--blue-d);margin:6px 0 8px}
+.tl p{margin:0;color:var(--g700);font-size:15.5px}
+@media(max-width:860px){.tl{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media(max-width:520px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="hs" id="historia"><div class="w">
+  <p class="k">Liderazgo ambiental</p>
+  <h2 class="rv">Nuestra historia</h2>
+  <div class="tl" id="tl"><span class="bar"></span>
+    <div class="s rv"><em>1991</em><h3>Fundación</h3><p>GAC nace para entregar consultoría ambiental estratégica a los sectores industriales en crecimiento de Chile.</p></div>
+    <div class="s rv"><em>Crecimiento</em><h3>Expansión de mercado</h3><p>Socio estratégico en proyectos de alto impacto y la consultora con mayor inversión aprobada en el SEIA.</p></div>
+    <div class="s rv"><em>Hoy</em><h3>Servicios integrales</h3><p>Soluciones ambientales y sociales completas para proyectos complejos en las principales industrias del país.</p></div>
+    <div class="s rv"><em>Referentes</em><h3>Reconocimiento</h3><p>Una de las consultoras ambientales más respetadas de Chile, en proyectos que dan forma a su desarrollo.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tm{background:var(--g50);padding:110px 0}
+.th{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ar{display:flex;gap:10px}
+.ar button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--g300);background:#fff;font-size:20px;color:var(--blue-d);cursor:pointer;transition:background .3s,border-color .3s}
+.ar button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:44px 28px 12px;margin:0 auto;max-width:1240px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.pc{flex:0 0 220px;scroll-snap-align:start;background:#fff;border:1px solid var(--g300);border-radius:20px;padding:24px 18px;text-align:center;transition:transform .4s var(--ease),box-shadow .4s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(18,58,87,.45)}
+.av{width:116px;height:116px;border-radius:50%;margin:0 auto 16px;overflow:hidden;background:var(--blue-l);display:grid;place-items:center;font-weight:700;font-size:30px;color:var(--blue);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--g300)}
+.av img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.pc strong{display:block;color:var(--g900)}
+.pc small{display:block;color:var(--g500);font-size:13.5px;line-height:1.4;margin-top:4px}
+.org{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px}
+.org div{background:#fff;border:1px solid var(--g300);border-radius:16px;padding:18px}
+.org div:first-child{background:var(--blue);border-color:var(--blue)}.org div:first-child *{color:#fff}
+.org strong{display:block;color:var(--blue-d);font-size:15.5px}
+.org small{color:var(--g500);font-size:13.5px}
+@media(max-width:900px){.org{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.org{grid-template-columns:1fr}}
+</style>
+<section class="tm" id="equipo">
+  <div class="w th"><div><p class="k">Quiénes somos</p><h2 class="rv">Equipo ejecutivo</h2></div><div class="ar"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button></div></div>
+  <div class="car" id="car"></div>
+  <div class="w"><div class="org rv">
+    <div><strong>Directorio</strong><small>Supervisión estratégica y visión de la empresa</small></div>
+    <div><strong>Equipo Ejecutivo</strong><small>Liderazgo operativo e implementación</small></div>
+    <div><strong>Gestión de Proyectos</strong><small>Entrega de soluciones a clientes</small></div>
+    <div><strong>Especialistas Técnicos</strong><small>Experiencia en los distintos componentes ambientales</small></div>
+    <div><strong>Servicios de Apoyo</strong><small>Funciones administrativas y empresariales</small></div>
+  </div></div>
+</section>
+
+<style>
+.of{padding:110px 0}
+.og{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:250px 250px;gap:14px;margin-top:44px}
+.og div{border-radius:20px;overflow:hidden}
+.og div:first-child{grid-row:span 2}
+.og img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.og div:hover img{transform:scale(1.06)}
+.cr{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:80px}
+.cr div{border:1px solid var(--g300);border-radius:16px;padding:22px;transition:border-color .3s,transform .4s var(--ease)}
+.cr div:hover{border-color:var(--blue);transform:translateY(-4px)}
+.cr b{display:block;color:var(--blue);font-size:19px;margin-bottom:8px}
+.cr p{margin:0;font-size:14px;color:var(--g700)}
+.pol{display:inline-flex;gap:8px;margin-top:24px;color:var(--blue);font-weight:700;text-decoration:none}
+.pol:hover{text-decoration:underline}
+@media(max-width:900px){.cr{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.og{grid-template-columns:1fr;grid-template-rows:none}.og div{height:220px}.og div:first-child{grid-row:auto}.cr{grid-template-columns:1fr}}
+</style>
+<section class="of" id="oficinas"><div class="w">
+  <p class="k">Dónde estamos</p>
+  <h2 class="rv">Nuestras oficinas en Santiago</h2>
+  <div class="og rv"><div><img src="img/oficinas/oficina-1.jpg" alt="Recepción de las oficinas de GAC" loading="lazy"></div><div><img src="img/oficinas/oficina-2.jpg" alt="Área de trabajo" loading="lazy"></div><div><img src="img/oficinas/oficina-3.jpg" alt="Sala de reuniones" loading="lazy"></div></div>
+  <div class="cr">
+    <div class="rv"><b>ISO 9001:2015</b><p>Sistema de Gestión de Calidad.</p></div>
+    <div class="rv"><b>ISO 14001:2015</b><p>Sistema de Gestión Ambiental.</p></div>
+    <div class="rv"><b>ISO 45001:2018</b><p>Seguridad y Salud Ocupacional.</p></div>
+    <div class="rv"><b>AIC</b><p>Asociación de Empresas Consultoras de Ingeniería de Chile A.G.</p></div>
+    <div class="rv"><b>MOP</b><p>Categoría 9.1 Primera Superior.</p></div>
+  </div>
+  <a class="pol" href="docs/politica-gestion-integrada-gac.pdf" target="_blank" rel="noopener">Política de Gestión de Calidad (PDF) <span>→</span></a>
+</div></section>
+
+<style>
+.ct{position:relative;padding:130px 0 110px;color:#fff;background:linear-gradient(120deg,var(--blue) 0%,#0b4f86 55%,var(--blue-d) 100%);overflow:hidden}
+.ct::after{content:"";position:absolute;right:-10%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%);animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(-12%,18%)}}
+.ct .w{position:relative;z-index:1}
+.ct h2{color:#fff;font-size:clamp(38px,6vw,80px);max-width:900px}
+.cgr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.cgr div{border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.cgr h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#cfe3f4;margin-bottom:8px}
+.cgr p{margin:0;font-size:17px}
+.cgr a{color:#fff}
 footer{background:var(--g900);color:#98a2b3;font-size:14px;padding:26px 0}
-footer .w{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 footer a{color:#d0d5dd}
 footer img{height:22px;width:auto}
-@media(max-width:900px){.cg{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.cg{grid-template-columns:1fr}}
+.cred{font-size:12px;margin-top:10px;color:#7d8696}
+@media(max-width:900px){.cgr{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cgr{grid-template-columns:1fr}}
 </style>
 <section class="ct" id="contacto"><div class="w">
-  <h2>Conversemos sobre su proyecto</h2>
-  <p class="sub">Escríbanos o llámenos y un especialista le responderá.</p>
-  <div class="cg">
-    <div><h3>Dirección</h3><p>General del Canto 421, Piso 6<br>Providencia, Santiago, Chile</p></div>
-    <div><h3>Correo</h3><p><a href="mailto:info@gac.cl">info@gac.cl</a></p></div>
-    <div><h3>Teléfono</h3><p><a href="tel:+56227195600">(+56 2) 2719 5600</a></p></div>
-    <div><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/company/gestionambientalconsultores/" target="_blank" rel="noopener">GAC en LinkedIn</a></p></div>
+  <h2 class="rv">Conversemos sobre su próximo proyecto</h2>
+  <div class="cgr">
+    <div class="rv"><h3>Dirección</h3><p>General del Canto 421, Piso 6<br>Providencia, Santiago, Chile</p></div>
+    <div class="rv"><h3>Correo</h3><p><a href="mailto:info@gac.cl">info@gac.cl</a></p></div>
+    <div class="rv"><h3>Teléfono</h3><p><a href="tel:+56227195600">(+56 2) 2719 5600</a></p></div>
+    <div class="rv"><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/company/gestionambientalconsultores/" target="_blank" rel="noopener">GAC en LinkedIn</a></p></div>
   </div>
 </div></section>
 </main>
@@ -273,17 +312,67 @@ footer img{height:22px;width:auto}
 <footer><div class="w">
   <img src="img/logo-blanco.png" alt="GAC">
   <span>© <span id="y">2026</span> Gestión Ambiental Consultores · <a href="https://gac.buk.cl/" target="_blank" rel="noopener">Intranet / BUK</a></span>
-</div></footer>
+</div><div class="w cred">Fotografías de referencia de Wikimedia Commons, a reemplazar por imágenes propias: Cerro Dominador, <a href="https://commons.wikimedia.org/wiki/File:Planta_termosolar_Cerro_Dominador.jpg" target="_blank" rel="noopener">Prensa Presidencial</a> (CC BY 3.0 CL) · Valle de la Luna y Chuquicamata, <a href="https://commons.wikimedia.org/wiki/File:Anfiteatro,_Valle_de_la_Luna,_San_Pedro_de_Atacama,_Chile,_2016-02-01,_DD_149.JPG" target="_blank" rel="noopener">Diego Delso</a> (CC BY-SA 4.0) · Parque eólico, <a href="https://commons.wikimedia.org/wiki/File:Parqueeolico19.JPG" target="_blank" rel="noopener">Gonnzalo2010</a> (dominio público) · Carancho, <a href="https://commons.wikimedia.org/wiki/File:Crested_caracara_(Caracara_plancus_plancus)_in_flight_Leona_Amarga.jpg" target="_blank" rel="noopener">Charles J. Sharp</a> (CC BY-SA 4.0) · Lago Conguillío, <a href="https://commons.wikimedia.org/wiki/File:Lago_Conguill%C3%ADo_2.jpg" target="_blank" rel="noopener">LBM1948</a> (CC BY-SA 4.0).</div></footer>
 
 <script>
 {
-  const team=[["Alfonso Vial","Gerente General / Director","alfonso-vial"],["Ricardo Katz","Director","ricardo-katz"],["Daniel Tolchinsky","Director","daniel-tolchinsky"],["Leslie Lira","Gerente de Operaciones","leslie-lira"],["Pablo Galarce","Gerente Técnico","pablo-galarce"],["Camilo Contreras","Gerente de Administración y Finanzas","camilo-contreras"],["Silvia Gutierrez","Gerente de Cumplimiento Ambiental","silvia-gutierrez"],["Carolina Neira","Gerente de Desarrollo Organizacional y Personas","carolina-neira"],["Andrés Escobar","Subgerente de Proyectos","andres-escobar"],["Carolina Sandoval","Subgerente de Gestión Operacional","carolina-sandoval"],["Andrés Berrios","Asesor Senior","andres-berrios"]];
-  const ini=n=>n.split(' ').map(x=>x[0]).join('');
-  document.getElementById('tm').innerHTML=team.map(([n,r,f])=>`<article class="pc"><div class="av"><img src="img/equipo/${f}.jpg" alt="${n}" onerror="this.parentElement.textContent='${ini(n)}'"></div><strong>${n}</strong><small>${r}</small></article>`).join('');
-  const b=document.querySelector('.mb'),m=document.querySelector('.nav ul');
-  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')));
-  document.getElementById('y').textContent=new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hdr = document.getElementById('top');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 60);
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  const mb = document.querySelector('.mb'), menu = document.querySelector('.nav ul');
+  mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); hdr.classList.add('solid'); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Portada: carrusel de imágenes con zoom lento
+  const slides = [...document.querySelectorAll('.sl')], dots = document.querySelector('.dots'), cap = document.getElementById('cap');
+  let cur = 0, timer;
+  dots.innerHTML = slides.map((_, i) => `<button role="tab" aria-label="Imagen ${i + 1}"></button>`).join('');
+  const db = [...dots.children];
+  const show = i => { cur = (i + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('on', k === cur)); db.forEach((d, k) => { d.classList.remove('on'); if (k === cur) { void d.offsetWidth; d.classList.add('on'); } }); cap.textContent = slides.at(cur).dataset.cap; clearTimeout(timer); if (!reduce) timer = setTimeout(() => show(cur + 1), 6000); };
+  db.forEach((d, i) => d.addEventListener('click', () => show(i)));
+  show(0);
+
+  // Palabra rotativa del titular
+  const words = [...document.querySelectorAll('.rot i')]; let wi = 0;
+  if (!reduce) setInterval(() => { words.at(wi).classList.remove('on'); wi = (wi + 1) % words.length; words.at(wi).classList.add('on'); }, 2600);
+
+  // Frase que se ilumina al hacer scroll
+  const say = document.getElementById('say');
+  say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const sw = [...say.children];
+  const lit = () => { const r = say.getBoundingClientRect(), vh = innerHeight; const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35))); const n = reduce ? sw.length : Math.round(p * sw.length); sw.forEach((s, i) => s.classList.toggle('on', i < n)); };
+  lit(); addEventListener('scroll', lit, {passive:true});
+
+  // Servicios en acordeón horizontal
+  const its = [...document.querySelectorAll('.it')];
+  const open = el => its.forEach(x => x.classList.toggle('on', x === el));
+  its.forEach(el => { el.addEventListener('mouseenter', () => { if (matchMedia('(min-width:861px)').matches) open(el); }); el.addEventListener('click', () => open(el)); el.addEventListener('focus', () => open(el)); });
+
+  // Parallax del fondo de cifras
+  const bgp = document.querySelector('.bgp'), cf = document.getElementById('cifras');
+  const par = () => { if (reduce) return; const r = cf.getBoundingClientRect(); bgp.style.transform = `translateY(${(r.top * -0.15).toFixed(1)}px)`; };
+  par(); addEventListener('scroll', par, {passive:true});
+
+  // Contadores
+  const count = b => { const n = +b.dataset.n, s = b.dataset.s; if (reduce) { b.textContent = n + s; return; } const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * e) + s; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('b[data-n]').forEach(count); io.unobserve(e.target); }), {threshold: .15});
+  document.querySelectorAll('.rv, #tl').forEach(el => io.observe(el));
+
+  // Equipo en carrusel
+  const team = [["Alfonso Vial","Gerente General / Director","alfonso-vial"],["Ricardo Katz","Director","ricardo-katz"],["Daniel Tolchinsky","Director","daniel-tolchinsky"],["Leslie Lira","Gerente de Operaciones","leslie-lira"],["Pablo Galarce","Gerente Técnico","pablo-galarce"],["Camilo Contreras","Gerente de Administración y Finanzas","camilo-contreras"],["Silvia Gutierrez","Gerente de Cumplimiento Ambiental","silvia-gutierrez"],["Carolina Neira","Gerente de Desarrollo Organizacional y Personas","carolina-neira"],["Andrés Escobar","Subgerente de Proyectos","andres-escobar"],["Carolina Sandoval","Subgerente de Gestión Operacional","carolina-sandoval"],["Andrés Berrios","Asesor Senior","andres-berrios"]];
+  const ini = n => n.split(' ').map(x => x[0]).join('');
+  const car = document.getElementById('car');
+  car.innerHTML = team.map(([n, r, f]) => `<article class="pc"><div class="av"><img src="img/equipo/${f}.jpg" alt="${n}" onerror="this.parentElement.textContent='${ini(n)}'"></div><strong>${n}</strong><small>${r}</small></article>`).join('');
+  const by = d => car.scrollBy({left: d * 476, behavior: reduce ? 'auto' : 'smooth'});
+  document.getElementById('pv').addEventListener('click', () => by(-1));
+  document.getElementById('nx').addEventListener('click', () => by(1));
+  car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') by(1); if (e.key === 'ArrowLeft') by(-1); });
+  car.tabIndex = 0;
+
+  document.getElementById('y').textContent = new Date().getFullYear();
 }
 </script>
 </body>

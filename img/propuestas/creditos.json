@@ -1,0 +1,51 @@
+[
+ {
+  "archivo": "carancho-vuelo.jpg",
+  "titulo": "Crested caracara (Caracara plancus plancus) in flight Leona Amarga.jpg",
+  "autor": "Charles J. Sharp",
+  "licencia": "CC BY-SA 4.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Crested_caracara_(Caracara_plancus_plancus)_in_flight_Leona_Amarga.jpg",
+  "size": "1920x1280"
+ },
+ {
+  "archivo": "paisaje-conguillio.jpg",
+  "titulo": "Lago Conguillío 2.jpg",
+  "autor": "LBM1948",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lago_Conguill%C3%ADo_2.jpg",
+  "size": "1920x518"
+ },
+ {
+  "archivo": "energia-solar.jpg",
+  "titulo": "Planta termosolar Cerro Dominador.jpg",
+  "autor": "Prensa Presidencial, Gobierno de Chile",
+  "licencia": "CC BY 3.0 cl",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Planta_termosolar_Cerro_Dominador.jpg",
+  "size": "1920x1280"
+ },
+ {
+  "archivo": "energia-eolica.jpg",
+  "titulo": "Parqueeolico19.JPG",
+  "autor": "Gonnzalo2010",
+  "licencia": "Public domain",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Parqueeolico19.JPG",
+  "size": "1920x1439"
+ },
+ {
+  "archivo": "paisaje-atacama.jpg",
+  "titulo": "Anfiteatro, Valle de la Luna, San Pedro de Atacama, Chile, 2016-02-01, DD 149.JPG",
+  "autor": "Diego Delso",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Anfiteatro,_Valle_de_la_Luna,_San_Pedro_de_Atacama,_Chile,_2016-02-01,_DD_149.JPG",
+  "size": "1920x968"
+ },
+ {
+  "archivo": "mineria.jpg",
+  "titulo": "Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 109.JPG",
+  "autor": "Diego Delso",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_109.JPG",
+  "size": "1920x1691"
+ }
+]
