@@ -52,23 +52,23 @@ header.solid .nav .btn{border-color:var(--blue);color:var(--blue)}
 header.solid .mb{color:var(--g800)}
 @media(max-width:920px){.mb{display:block}.nav ul{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 20px;box-shadow:0 12px 24px -12px rgba(0,0,0,.2)}.nav ul.open{display:flex}.nav ul a:not(.btn){color:var(--g800);display:block;padding:12px 0}.nav .btn{color:var(--blue);border-color:var(--blue);justify-content:center;margin-top:8px}}
 
-.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--blue-x)}
+.hero{position:relative;min-height:max(560px,100svh);color:#fff;overflow:hidden;background:var(--blue-x);display:flex}
 .sl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
 .sl.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,56,.55) 0%,rgba(11,36,56,.15) 35%,rgba(11,36,56,.82) 100%)}
-.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
-.hero h1{font-size:clamp(46px,8vw,112px);max-width:1000px}
+.hero .w{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:128px;padding-bottom:max(88px,11vh)}
+.hero h1{font-size:clamp(38px,min(6.4vw,11vh),88px);max-width:960px}
 .rot{display:inline-block;position:relative;color:#9fd0f5;min-width:4ch}
 .rot i{font-style:normal;position:absolute;left:0;top:0;opacity:0;transform:translateY(40%);transition:opacity .6s var(--ease),transform .6s var(--ease);white-space:nowrap}
 .rot i.on{position:relative;opacity:1;transform:none}
-.hero p{font-size:clamp(17px,1.6vw,21px);max-width:600px;margin:26px 0 34px;color:#e4eef7}
+.hero p{font-size:clamp(16px,min(1.6vw,2.6vh),21px);max-width:600px;margin:clamp(14px,3vh,26px) 0 clamp(20px,4vh,34px);color:#e4eef7}
 .hb{display:flex;gap:12px;flex-wrap:wrap}
 .hc{position:absolute;right:28px;bottom:32px;z-index:2;display:flex;align-items:center;gap:16px;font-size:13px;color:#d6e6f4}
 .dots{display:flex;gap:6px}
 .dots button{width:28px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.35);padding:0;cursor:pointer;position:relative;overflow:hidden}
 .dots button.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill 6s linear forwards}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:700px){.hc{left:28px;right:auto;bottom:20px}.hero .w{padding-bottom:16vh}}
+@media(max-width:700px){.hc{left:28px;right:auto;bottom:20px}.hero .w{padding-top:112px;padding-bottom:96px}}
 </style>
 <header id="top"><div class="w nav">
   <a class="logo" href="#" aria-label="GAC, inicio"><img class="wh" src="img/logo-blanco.png" alt="GAC"><img class="b" src="img/logo-azul.png" alt=""></a>
