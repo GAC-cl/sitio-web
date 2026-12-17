@@ -143,10 +143,13 @@ header.solid .mb{color:var(--g800)}
 .it li{font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px}
 .it:focus-visible{box-shadow:0 0 0 3px #7ab8e6}
 @media(max-width:860px){.acc{flex-direction:column;height:auto}.it{min-height:110px}.it.on{min-height:420px}}
-.mq{overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-top:72px;padding:22px 0}
+.mq{overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-top:72px;padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(20px,2.4vw,30px);font-weight:700;color:rgba(255,255,255,.85)}
+.mq:hover div{animation-play-state:paused}
+.mq span{white-space:nowrap}
 .mq span::after{content:"•";margin-left:48px;color:#a7b99e}
 @keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none;border:0}.mq div{width:auto;max-width:1240px;margin:0 auto;padding:0 28px;flex-wrap:wrap;justify-content:center;gap:10px;font-size:15.5px}.mq span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px}.mq span.d{display:none}.mq span::after{content:none}}
 </style>
 <section class="svc" id="servicios"><div class="w">
   <p class="k">Nuestros servicios</p>
@@ -158,7 +161,7 @@ header.solid .mb{color:var(--g800)}
     <article class="it" tabindex="0" style="background-image:url('img/servicios/cierre.jpg')"><div class="in"><span class="n">04</span><h3>Cierre</h3><div class="more"><p>Consolidación de resultados y entrega de información ambiental final.</p><ul><li>Informe final de cumplimiento</li><li>Monitoreos de biodiversidad</li><li>Liberación de áreas</li><li>Entrega a autoridad o cliente</li></ul></div></div></article>
   </div>
 </div>
-<div class="mq" aria-hidden="true"><div><span>Estudios de Impacto Ambiental</span><span>Permisos Ambientales Sectoriales</span><span>Due diligence</span><span>Seguimiento RCA</span><span>Monitoreos ambientales y sociales</span><span>Sitios contaminados</span><span>Análisis geomáticos</span><span>Estudios de Impacto Ambiental</span><span>Permisos Ambientales Sectoriales</span><span>Due diligence</span><span>Seguimiento RCA</span><span>Monitoreos ambientales y sociales</span><span>Sitios contaminados</span><span>Análisis geomáticos</span></div></div>
+<div class="mq" aria-hidden="true"><div><span>Estudios de Impacto Ambiental</span><span>Permisos Ambientales Sectoriales</span><span>Due diligence</span><span>Seguimiento RCA</span><span>Monitoreos ambientales y sociales</span><span>Sitios contaminados</span><span>Análisis geomáticos</span><span class="d">Estudios de Impacto Ambiental</span><span class="d">Permisos Ambientales Sectoriales</span><span class="d">Due diligence</span><span class="d">Seguimiento RCA</span><span class="d">Monitoreos ambientales y sociales</span><span class="d">Sitios contaminados</span><span class="d">Análisis geomáticos</span></div></div>
 </section>
 
 <style>
